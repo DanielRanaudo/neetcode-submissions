@@ -1,0 +1,21 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def isBalanced(self, root: Optional[TreeNode]) -> bool:
+        #the height of each subtree should be of difference no more than one
+        def getHeight(curr):
+            if not curr:
+                return 0
+            left = getHeight(curr.left)
+            right = getHeight(curr.right)
+
+            if abs(left - right) > 1:
+                return float('-inf')
+            return 1 + max(getHeight(curr.left), getHeight(curr.right))
+
+        return getHeight(root) != float('-inf')
